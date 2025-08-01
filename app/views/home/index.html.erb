@@ -1,0 +1,80 @@
+<!-- Hero Section -->
+<div class="hero d-flex align-items-center" style="min-height: 100vh; padding-top: 0; margin-top: 0;">
+  <div class="container-fluid">
+    <div class="row align-items-stretch">
+
+      <!-- Left Side: Text -->
+      <div class="col-md-6 d-flex flex-column justify-content-center text-center text-md-start px-5" style="padding-top: 80px; padding-bottom: 50px;">
+        <h1 class="display-2 fw-bold text-black">WELCOME</h1>
+        <h1 class="display-2 fw-bold text-black">TO BLOG APP</h1>
+        <p class="lead text-secondary mt-4 fs-4">
+          Share your thoughts, write inspiring stories, and connect with the world.<br>
+          Join a community of writers and readers.<br>
+          Easy to use, powerful, and beautifully simple.
+        </p>
+        <%= link_to "Get Started", new_user_session_path, class: "btn btn-primary btn-lg mt-4 px-5 py-3 rounded-pill fs-4" %>
+      </div>
+
+      <!-- Right Side: Fullscreen Image from public/ -->
+      <div class="col-md-6 p-0 m-0">
+        <img src="/blog_welcome.jpg"
+             alt="Blog Illustration"
+             class="img-fluid w-100 h-100 object-fit-cover"
+             style="object-fit: cover; height: 100vh; display: block;"
+             onerror="this.outerHTML='<div class=\'alert alert-danger p-3\'>⚠️ Image failed to load. Please make sure <code>public/blog_welcome.jpg</code> exists and is named correctly.</div>'">
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- About Section -->
+<div id="about" class="container my-5">
+  <h2 class="text-center mb-4 display-5 fw-bold">About This Project</h2>
+  <div class="row g-4">
+    <% 3.times do |i| %>
+      <div class="col-md-4">
+        <div class="p-4 shadow-sm bg-light rounded text-center about-box h-100">
+          <h4 class="fw-bold">Feature <%= i + 1 %></h4>
+          <p>This blog app helps users share their thoughts, write articles, and connect with others in a clean and interactive environment.</p>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- Contact Section -->
+<div id="contact" class="bg-light py-5">
+  <div class="container text-center">
+    <h2 class="mb-4 display-5 fw-bold">Contact Us</h2>
+    <p class="lead">Have questions, feedback, or suggestions? Feel free to reach out!</p>
+    <p class="fs-5">Email: support@blogapp.com</p>
+    <p class="fs-5">Phone: +123 456 7890</p>
+  </div>
+</div>
+
+<!-- Smooth Scroll Script -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('a.nav-link[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute("href"));
+        if (target) {
+          window.scrollTo({ top: target.offsetTop - 60, behavior: "smooth" });
+        }
+      });
+    });
+  });
+</script>
+
+<!-- Styles for About Section -->
+<style>
+  .about-box {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .about-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+</style>

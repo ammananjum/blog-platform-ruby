@@ -1,0 +1,66 @@
+<div class="container my-5">
+
+  <h1 class="mb-4 fw-bold text-primary">All Posts</h1>
+
+  <!-- Search & Filter Form -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <%= form_with url: posts_path, method: :get, local: true, class: "row g-3" do %>
+        <div class="col-md-4">
+          <%= label_tag :query, "Search", class: "form-label" %>
+          <%= text_field_tag :query, params[:query], class: "form-control", placeholder: "Search title or content..." %>
+        </div>
+
+        <div class="col-md-3">
+          <%= label_tag :start_date, "Start Date", class: "form-label" %>
+          <%= date_field_tag :start_date, params[:start_date], class: "form-control" %>
+        </div>
+
+        <div class="col-md-3">
+          <%= label_tag :end_date, "End Date", class: "form-label" %>
+          <%= date_field_tag :end_date, params[:end_date], class: "form-control" %>
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+          <div class="form-check">
+            <%= check_box_tag :own_posts, "1", params[:own_posts].present?, class: "form-check-input", id: "own_posts" %>
+            <%= label_tag :own_posts, "My Posts Only", class: "form-check-label" %>
+          </div>
+        </div>
+
+        <div class="col-12 d-flex justify-content-end">
+          <%= submit_tag "Filter", class: "btn btn-primary px-4" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- New Post Button -->
+  <% if user_signed_in? %>
+    <div class="mb-3 text-end">
+      <%= link_to "➕ Create New Post", new_post_path, class: "btn btn-success px-4 py-2 fw-semibold" %>
+    </div>
+  <% end %>
+
+  <!-- Posts Listing -->
+  <% if @posts.any? %>
+    <% @posts.each do |post| %>
+      <div class="card mb-4 shadow-sm border-start border-primary border-4">
+        <div class="card-body">
+          <h4 class="card-title">
+            <%= link_to post.title, post_path(post.slug), class: "text-decoration-none text-dark fw-bold" %>
+          </h4>
+          <p class="card-text text-secondary"><%= truncate(post.body, length: 120) %></p>
+          <p class="text-muted small mb-0">
+            📝 <strong>Status:</strong> <%= post.status.capitalize %> |
+            👤 <strong>Author:</strong> <%= post.user.email %> |
+            📅 <strong>Posted:</strong> <%= post.created_at.strftime("%b %d, %Y") %>
+          </p>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="alert alert-info text-center fw-semibold">No posts found. Try adjusting your filters or create one.</div>
+  <% end %>
+
+</div>
